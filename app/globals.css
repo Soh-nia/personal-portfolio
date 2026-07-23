@@ -2,26 +2,99 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---- custom CSS: only what Tailwind can't express ---- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ac: 232 68 10; /* vermilion accent, rgb triplet for rgb(var(--ac) / <alpha-value>) */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #fbfaf7;
+  color: #141311;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+a {
+  color: inherit;
+}
+a:hover {
+  color: rgb(var(--ac));
+}
+
+/* full-height 7-column grid rules, behind all content */
+.gridlines {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(90deg, rgba(20, 19, 17, 0.055) 1px, transparent 1px);
+  background-size: 14.285% 100%;
+}
+
+/* masked heading reveal */
+@keyframes maskup {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.mask-line {
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.mask-line > span {
+  display: block;
+  transform: translateY(110%);
+  animation: maskup 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* drifting dots */
+@keyframes drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -14px;
+  }
+}
+.dot-drift {
+  animation: drift 7s ease-in-out infinite;
+}
+
+/* scroll reveal */
+.rv {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .mask-line > span {
+    animation: none;
+    transform: none;
+  }
+  .dot-drift {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }
