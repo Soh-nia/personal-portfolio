@@ -9,9 +9,9 @@ export default function Services() {
     >
       <span className="plx absolute left-[8%] top-16 h-1.5 w-1.5 rounded-full bg-ink/50" data-speed="0.08" />
       <div className="rv flex items-baseline gap-4 border-t border-ink/20 pt-3">
-        <h2 className="font-mono text-[10px] font-medium tracking-[.18em]">SERVICES</h2>
+        <h2 className="font-mono text-[11px] font-medium tracking-[.18em]">SERVICES</h2>
         <span className="flex-1" />
-        <span className="font-sans text-3xl font-bold tracking-tight text-ink/20" aria-hidden="true">
+        <span className="font-sans text-3xl font-bold tracking-tight text-ink/50" aria-hidden="true">
           04
         </span>
       </div>
@@ -24,7 +24,7 @@ export default function Services() {
             <p className="text-xl font-bold tracking-[-.02em] transition-colors group-hover:text-accent md:text-2xl">
               {service.name} <span className="ml-2 inline-block opacity-0 transition-opacity group-hover:opacity-100">→</span>
             </p>
-            <p className="font-mono text-[10px] tracking-[.08em] text-ink/45">{service.tags}</p>
+            <p className="font-mono text-[12px] tracking-[.08em] text-ink/55">{service.tags}</p>
           </li>
         ))}
       </ul>

@@ -10,24 +10,24 @@ export default function Contact() {
       <span className="plx dot-drift absolute left-[14%] top-20 h-1.5 w-1.5 rounded-full bg-accent" data-speed="0.06" />
       <span className="plx absolute bottom-16 right-[20%] h-2 w-2 rounded-full bg-ink/50" data-speed="0.09" />
       <div className="rv flex items-baseline gap-4 border-t border-ink/20 pt-3">
-        <h2 className="font-mono text-[10px] font-medium tracking-[.18em]">CONTACT</h2>
+        <h2 className="font-mono text-[11px] font-medium tracking-[.18em]">CONTACT</h2>
         <span className="flex-1" />
-        <span className="font-sans text-3xl font-bold tracking-tight text-ink/20" aria-hidden="true">
+        <span className="font-sans text-3xl font-bold tracking-tight text-ink/50" aria-hidden="true">
           06
         </span>
       </div>
-      <p className="rv mt-10 font-sans text-[11vw] font-bold leading-[1.02] tracking-[-.035em] sm:text-5xl md:text-6xl lg:text-7xl">
+      <p className="rv mt-10 font-sans text-[11vw] font-bold leading-[1.02] tracking-[-.035em] sm:text-5xl md:text-6xl lg:text-8xl">
         Got a project
         <br />
-        in <em className="font-serif font-normal text-accent">mind?</em> 👀
+        in <em className="font-serif font-normal text-accent">mind?</em>
       </p>
       <a
-        href="mailto:hello@soniatenajerah.dev"
+        href="mailto:tenajerahsonia@gmail.com"
         className="rv mt-8 inline-block border-b-2 border-accent pb-1 font-serif text-2xl italic hover:text-accent md:text-3xl"
       >
-        hello@soniatenajerah.dev
+        tenajerahsonia@gmail.com
       </a>
-      <div className="rv mt-8 flex flex-wrap gap-6 font-mono text-[10.5px] tracking-[.1em] text-ink/55">
+      <div className="rv mt-8 flex flex-wrap gap-6 font-mono text-[11.5px] tracking-[.1em] text-ink/65">
         <a href={socialLinks.linkedin} target="_blank" rel="noopener" className="hover:text-accent">
           LINKEDIN ↗
         </a>

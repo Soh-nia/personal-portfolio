@@ -1,15 +1,17 @@
+import { projects } from "@/lib/projects";
+
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Work", href: "#work" },
-  { label: "Skills", href: "#skills" },
-  { label: "Services", href: "#services" },
-  { label: "Writing", href: "#writing" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Work", href: "/projects" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Services", href: "/#services" },
+  { label: "Writing", href: "/#writing" },
+  { label: "Contact", href: "/#contact" },
 ] as const;
 
 export const socialLinks = {
   github: "https://github.com/Soh-nia",
-  linkedin: "https://www.linkedin.com",
+  linkedin: "https://www.linkedin.com/in/sonia-tenajerah-9b1102292/",
 } as const;
 
 export const resumeFile = {
@@ -27,22 +29,27 @@ export const pillars: SkillPillar[] = [
   {
     num: "01",
     name: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Accessibility"],
+    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Accessibility",
+      "Zod", "React Query", "Framer Motion", "Vite",
+    ],
   },
   {
     num: "02",
     name: "AI Engineering",
-    items: ["Anthropic API", "OpenAI API", "RAG pipelines", "LangChain.js", "Function calling", "Embeddings & vectors"],
+    items: ["Anthropic API", "OpenAI API", "RAG pipelines", "LangChain.js", "Function calling", "Embeddings & vectors",
+      "prompt engineering",
+    ],
   },
   {
     num: "03",
     name: "Backend & CMS",
-    items: ["Node.js", "REST & API routes", "PostgreSQL", "Supabase", "WordPress", "Sanity"],
+    items: ["Node.js", "REST & API routes", "PostgreSQL", "Supabase", "WordPress (custom themes & plugins)", "Shopify", "Laravel", "PHP", "CodeIgniter", "Express.js", "Prisma",],
   },
   {
     num: "04",
     name: "DevOps & Tools",
-    items: ["Git & GitHub", "Vercel", "Docker", "CI/CD", "Vitest", "Figma"],
+    items: ["AWS EC2", "Nginx", "GitHub Actions (CI/CD)", "Docker", "Vercel", "SSL/DNS configuration",
+      "Git & GitHub", "Postman", "Jira", "MongoDB", "MySQL", "Figma"],
   },
 ];
 
@@ -52,91 +59,11 @@ export type Service = {
 };
 
 export const services: Service[] = [
-  { name: "AI Integration", tags: "RAG · AGENTS · FUNCTION CALLING · EVALS" },
+  { name: "AI Integration & Solutions", tags: "RAG · AGENTS · FUNCTION CALLING · EVALS" },
   { name: "Frontend Development", tags: "REACT · NEXT.JS · TYPESCRIPT · TAILWIND" },
   { name: "Full-Stack Web Apps", tags: "API DESIGN · DATABASES · AUTH · DEPLOY" },
-  { name: "WordPress Builds", tags: "CUSTOM THEMES · ACF · AI-ASSISTED CMS" },
-];
-
-export type PersonalProject = {
-  id: string;
-  name: string;
-  description: string;
-  stack: string[];
-  imageLabel: string;
-  variant: "dark" | "accent" | "light";
-  span: string;
-};
-
-export const personalProjects: PersonalProject[] = [
-  {
-    id: "proj-1",
-    name: "Sift — chat with your documents",
-    description: "RAG done properly: upload PDFs, ask questions, get answers with citations that actually point at the right paragraph.",
-    stack: ["NEXT.JS", "LANGCHAIN.JS", "CLAUDE API", "PGVECTOR"],
-    imageLabel: "Sift — app screenshot",
-    variant: "dark",
-    span: "md:col-span-3",
-  },
-  {
-    id: "proj-2",
-    name: "Prompta",
-    description:
-      "Prompt-testing playground — run one prompt against Claude and GPT side by side and diff the answers.",
-    stack: ["REACT", "ANTHROPIC + OPENAI", "STREAMING"],
-    imageLabel: "Prompta — app screenshot",
-    variant: "accent",
-    span: "md:col-span-2",
-  },
-  {
-    id: "proj-3",
-    name: "Kaya — market-run planner",
-    description:
-      'A chat assistant that turns "cooking jollof for eight on Saturday" into a priced shopping list for Wuse Market — function calling with a sense of humour.',
-    stack: ["NEXT.JS", "FUNCTION CALLING", "SUPABASE"],
-    imageLabel: "Kaya — app screenshot",
-    variant: "light",
-    span: "md:col-span-5",
-  },
-];
-
-export type CaseStudy = {
-  id: string;
-  title: string;
-  meta: string;
-  problem: string;
-  built: string;
-  stack: string;
-};
-
-export const caseStudies: CaseStudy[] = [
-  {
-    id: "case-1",
-    title: "Fintech reporting dashboard",
-    meta: "SERIES-A FINTECH · 2025",
-    problem: "analysts were living in CSV exports and losing hours to manual reporting.",
-    built:
-      "a natural-language query layer over their reporting database: ask in plain English, get charts, powered by function calling with guardrails.",
-    stack: "NEXT.JS · TYPESCRIPT\nOPENAI · POSTGRES",
-  },
-  {
-    id: "case-2",
-    title: "E-commerce support assistant",
-    meta: "RETAIL BRAND · 2024",
-    problem: "a support inbox growing faster than the team answering it.",
-    built:
-      "a RAG assistant grounded in the product catalog and order API; it resolves the boring 60% and hands the rest to humans with full context.",
-    stack: "NEXT.JS · LANGCHAIN.JS\nPINECONE · NODE",
-  },
-  {
-    id: "case-3",
-    title: "Editorial site, AI-assisted CMS",
-    meta: "MEDIA AGENCY · 2024",
-    problem: "editors spending more time formatting than writing.",
-    built:
-      "a WordPress build with an AI sidecar for summaries, alt text and SEO drafts — editors keep the final word.",
-    stack: "WORDPRESS · PHP\nOPENAI · ACF",
-  },
+  { name: "WordPress & Shopify Builds", tags: "CUSTOM THEMES · ACF · AI-ASSISTED CMS" },
+  { name: "Consulting", tags: "AI · SEO · UX · CMS · ARCHITECTURE · TECHNOLOGY CHOICES" },
 ];
 
 export type WritingPost = {
@@ -148,28 +75,28 @@ export type WritingPost = {
 
 export const writingPosts: WritingPost[] = [
   {
-    date: "JUL 2026",
-    title: "Retrieval is a UX problem",
-    tags: "RAG · CITATIONS · 8 MIN",
-    slug: "retrieval-is-a-ux-problem",
+    date: "JUNE 2026",
+    title: "How I Built a RAG Pipeline from Scratch — And Everything That Broke Along the Way",
+    tags: "RAG · Vector Databases · LangChain.js · Supabase · Gemini API · 12 MIN",
+    slug: "rag-pipeline-from-scratch",
   },
   {
     date: "MAY 2026",
-    title: "Function calling beyond the demo",
-    tags: "AGENTS · GUARDRAILS · 6 MIN",
-    slug: null,
+    title: "The Real Challenges of Building AI Apps — What Actually Went Wrong",
+    tags: "AI Engineering · Debugging · LangChain.js · Supabase · Vite · 14 MIN",
+    slug: "the-real-challenges-of-building-ai-apps",
   },
   {
     date: "FEB 2026",
-    title: "Shipping AI features on a WordPress budget",
-    tags: "WORDPRESS · OPENAI · 5 MIN",
-    slug: null,
+    title: "AI Integration for Frontend Developers — What Nobody Explains Properly",
+    tags: "AI Engineering · React · TypeScript · Anthropic · OpenAI · Frontend · 10 MIN",
+    slug: "ai-integration-for-frontend-developers",
   },
 ];
 
 export type SearchResult = {
   label: string;
-  kind: "SECTION" | "PROJECT" | "CASE STUDY" | "SKILL" | "POST" | "ACTION";
+  kind: "SECTION" | "PROJECT" | "CASE STUDY" | "SKILL" | "POST" | "ACTION" | "PAGE";
   target?: string;
   href?: string;
   kw: string;
@@ -182,15 +109,16 @@ export const searchIndex: SearchResult[] = [
   { label: "Services", kind: "SECTION", target: "services", kw: "hire offer freelance" },
   { label: "Writing", kind: "SECTION", target: "writing", kw: "blog posts articles notes" },
   { label: "Contact", kind: "SECTION", target: "contact", kw: "email hire linkedin resume" },
-  { label: "Sift — chat with your documents", kind: "PROJECT", target: "work", kw: "rag pdf citations langchain claude pgvector" },
-  { label: "Prompta — prompt playground", kind: "PROJECT", target: "work", kw: "openai anthropic compare streaming" },
-  { label: "Kaya — market-run planner", kind: "PROJECT", target: "work", kw: "function calling supabase jollof assistant" },
-  { label: "Fintech reporting dashboard", kind: "CASE STUDY", target: "work", kw: "client anonymized natural language query postgres" },
-  { label: "E-commerce support assistant", kind: "CASE STUDY", target: "work", kw: "client rag pinecone support" },
-  { label: "Editorial site, AI-assisted CMS", kind: "CASE STUDY", target: "work", kw: "wordpress client cms seo" },
+  { label: "Labresult — Upload a Nigerian lab report, get an explanation", kind: "PROJECT", target: "work", kw: "rag pdf citations langchain claude pgvector" },
   { label: "React / Next.js / TypeScript", kind: "SKILL", target: "skills", kw: "frontend tailwind framer" },
   { label: "RAG · LangChain.js · function calling", kind: "SKILL", target: "skills", kw: "ai engineering embeddings anthropic openai" },
   { label: "WordPress · Supabase · Postgres", kind: "SKILL", target: "skills", kw: "backend cms node sanity" },
-  { label: "Retrieval is a UX problem", kind: "POST", href: "/blog/retrieval-is-a-ux-problem", kw: "blog rag citations ux" },
+  { label: "The Real Challenges of Building AI Apps", kind: "POST", href: "/blog/the-real-challenges-of-building-ai-apps", kw: "ai engineering" },
+  {
+    label: `All projects — full index (${projects.length})`,
+    kind: "PAGE",
+    href: "/projects",
+    kw: "work grid filter case studies client",
+  },
   { label: "Download resume (PDF)", kind: "ACTION", href: resumeFile.href, kw: "cv resume download" },
 ];

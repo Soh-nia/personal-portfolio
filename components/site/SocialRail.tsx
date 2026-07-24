@@ -3,7 +3,7 @@ import { socialLinks } from "@/lib/content";
 export default function SocialRail() {
   return (
     <aside
-      className="fixed left-0 top-1/3 z-20 hidden w-11 flex-col items-center gap-5 font-mono text-[9.5px] tracking-[.14em] text-ink/50 lg:flex"
+      className="fixed left-8 top-1/3 z-20 hidden w-11 flex-col items-center gap-5 font-mono text-[12px] tracking-[.14em] text-ink/60 lg:flex"
       aria-label="Social links"
     >
       <a

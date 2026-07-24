@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { accent: 'rgb(var(--ac) / <alpha-value>)', acink: 'var(--acx,#ffffff)', ink: '#141311', paper: '#fbfaf7' },
+    fontFamily: { sans: ['"Space Grotesk"','sans-serif'], serif: ['"Instrument Serif"','serif'], mono: ['"JetBrains Mono"','monospace'] }
+  } }
+};
+</script>
+<script src="./image-slot.js"></script>
+<style>
+/* ---- custom CSS: only what Tailwind can't express ---- */
+:root { --ac: 232 68 10; --acx: #ffffff; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fbfaf7; color: #141311; }
+a { color: inherit; }
+a:hover { color: rgb(var(--ac)); }
+.gridlines { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(90deg, rgba(20,19,17,.055) 1px, transparent 1px);
+  background-size: 14.285% 100%; }
+@keyframes maskup { from { transform: translateY(110%); } to { transform: translateY(0); } }
+.mask-line { overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.mask-line > span { display: block; transform: translateY(110%); animation: maskup .9s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes drift { 0%,100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+.dot-drift { animation: drift 7s ease-in-out infinite; }
+@keyframes panelIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+.panel-in { animation: panelIn .4s cubic-bezier(.22,1,.36,1); }
+.rv { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .mask-line > span { animation: none; transform: none; }
+  .dot-drift, .panel-in { animation: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</helmet>
+
+<div class="gridlines"></div>
+
+<header class="sticky top-0 z-40 border-b border-ink/10 bg-paper/85 backdrop-blur-md">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8" aria-label="Main">
+    <a href="Sonia Portfolio.dc.html" class="font-sans text-base font-bold tracking-tight">ST<span class="text-accent">.</span></a>
+    <div class="hidden items-center gap-6 text-[13px] text-ink/60 md:flex">
+      <a href="Sonia Portfolio.dc.html#about" class="hover:text-accent">About</a>
+      <a href="All Projects.dc.html" class="font-semibold text-accent">Work</a>
+      <a href="Sonia Portfolio.dc.html#skills" class="hover:text-accent">Skills</a>
+      <a href="Sonia Portfolio.dc.html#services" class="hover:text-accent">Services</a>
+      <a href="Sonia Portfolio.dc.html#writing" class="hover:text-accent">Writing</a>
+      <a href="Sonia Portfolio.dc.html#contact" class="hover:text-accent">Contact</a>
+    </div>
+    <a href="uploads/resume-1784763715848.pdf" download="Sonia-Tenajerah-Resume.pdf" class="relative bg-ink px-4 py-2 text-xs font-semibold tracking-wide text-paper transition-colors hover:bg-accent hover:text-acink">
+      RESUME<span class="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-accent"></span>
+    </a>
+  </nav>
+</header>
+
+<main class="relative z-10">
+<section data-screen-label="All Projects" class="relative mx-auto max-w-6xl overflow-x-clip px-5 pb-24 pt-14 md:px-8 md:pt-20">
+  <span class="dot-drift absolute right-[10%] top-16 h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
+  <span class="absolute right-[24%] top-40 h-1.5 w-1.5 rounded-full bg-ink/50" aria-hidden="true"></span>
+
+  <div class="flex items-baseline gap-4 border-t border-ink/20 pt-3">
+    <h2 class="font-mono text-[10px] font-medium tracking-[.18em]">THE FULL INDEX</h2>
+    <span class="flex-1"></span>
+    <span class="font-sans text-3xl font-bold tracking-tight text-ink/20" aria-hidden="true">07</span>
+  </div>
+
+  <h1 class="mt-8 font-sans text-[15vw] font-bold leading-[1.02] tracking-[-.035em] sm:text-6xl md:text-7xl lg:text-[76px]">
+    <span class="mask-line"><span>All <em class="font-serif font-normal text-accent">projects</em> ✳</span></span>
+  </h1>
+  <p class="mt-4 font-mono text-[10px] tracking-[.12em] text-ink/45">CLIENT NAMES AND URLS WITHHELD · AVAILABLE ON REQUEST</p>
+
+  <!-- filter tabs -->
+  <div class="-mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:px-0" role="tablist" aria-label="Filter projects">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+      <button role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}" class="whitespace-nowrap px-4 py-2 font-mono text-[10.5px] tracking-[.1em] transition-colors {{ t.cls }}">{{ t.label }}</button>
+    </sc-for>
+  </div>
+
+  <!-- project grid -->
+  <div class="mt-8 grid gap-5 transition-all duration-300 md:grid-cols-2 lg:grid-cols-3 {{ gridCls }}">
+    <sc-for list="{{ items }}" as="p" hint-placeholder-count="6">
+
+      <sc-if value="{{ p.isPersonal }}" hint-placeholder-val="{{ true }}">
+        <article class="rv group flex cursor-pointer flex-col border border-ink/15 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_18px_40px_rgba(20,19,17,.12)]" onClick="{{ p.toggle }}" onKeyDown="{{ p.onKey }}" tabIndex="0" role="button" aria-expanded="{{ p.open }}">
+          <div class="h-40"><image-slot id="{{ p.slotId }}" shape="rect" placeholder="{{ p.shotLabel }}"></image-slot></div>
+          <div class="flex flex-1 flex-col gap-2 p-5">
+            <p class="font-mono text-[9px] tracking-[.14em] text-ink/40">{{ p.catLabel }}</p>
+            <h3 class="text-base font-bold leading-snug">{{ p.title }}</h3>
+            <p class="text-[12.5px] leading-relaxed text-ink/60">{{ p.blurb }}</p>
+            <p class="mt-1 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[9.5px] tracking-[.06em] text-ink/45">{{ p.stackTags }}</p>
+          </div>
+          <div class="flex items-center gap-2 border-t border-ink/10 px-5 py-3">
+            <a href="{{ p.live }}" onClick="{{ p.stop }}" class="border border-ink/20 px-3 py-1.5 font-mono text-[9px] tracking-[.1em] transition-colors hover:border-accent hover:text-accent">LIVE DEMO ↗</a>
+            <a href="{{ p.git }}" target="_blank" rel="noopener" onClick="{{ p.stop }}" class="border border-ink/20 px-3 py-1.5 font-mono text-[9px] tracking-[.1em] transition-colors hover:border-accent hover:text-accent">GITHUB ↗</a>
+            <span class="ml-auto font-mono text-[9px] tracking-[.1em] text-accent">{{ p.expandLabel }}</span>
+          </div>
+        </article>
+      </sc-if>
+
+      <sc-if value="{{ p.isClient }}" hint-placeholder-val="{{ false }}">
+        <article class="rv relative flex min-h-[280px] cursor-pointer flex-col justify-between gap-6 overflow-hidden p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(20,19,17,.18)] {{ p.cardCls }}" onClick="{{ p.toggle }}" onKeyDown="{{ p.onKey }}" tabIndex="0" role="button" aria-expanded="{{ p.open }}">
+          <span class="absolute -bottom-6 right-1 select-none font-sans text-[110px] font-bold leading-none {{ p.numCls }}" aria-hidden="true">{{ p.num }}</span>
+          <div class="relative">
+            <p class="font-mono text-[9px] tracking-[.14em] {{ p.metaCls }}">{{ p.sector }}</p>
+            <h3 class="mt-3 text-2xl font-bold leading-tight tracking-[-.02em] md:text-[26px]">{{ p.title }}</h3>
+          </div>
+          <div class="relative">
+            <p class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[9.5px] tracking-[.06em] {{ p.tagCls }}">{{ p.stackTags }}</p>
+            <div class="mt-4 flex items-baseline justify-between gap-4 border-t pt-3 {{ p.footCls }}">
+              <span class="font-mono text-[9px] tracking-[.12em] {{ p.metaCls }}">DETAILS ON REQUEST</span>
+              <span class="font-mono text-[9px] tracking-[.1em]">{{ p.expandLabel }}</span>
+            </div>
+          </div>
+        </article>
+      </sc-if>
+
+      <sc-if value="{{ p.open }}" hint-placeholder-val="{{ false }}">
+        <div class="panel-in col-span-full border border-ink/15 bg-white p-6 md:p-10">
+          <div class="flex items-start justify-between gap-6">
+            <div>
+              <p class="font-mono text-[10px] tracking-[.14em] text-accent">{{ p.caseLabel }}</p>
+              <h3 class="mt-2 font-sans text-3xl font-bold tracking-[-.03em] md:text-4xl">{{ p.title }}</h3>
+            </div>
+            <button onClick="{{ p.close }}" aria-label="Close case study" class="shrink-0 border border-ink/20 px-3 py-2 font-mono text-[10px] tracking-[.1em] transition-colors hover:border-accent hover:text-accent">✕ CLOSE</button>
+          </div>
+          <div class="mt-8 grid gap-8 md:grid-cols-[2fr_1fr] md:gap-12">
+            <div class="flex max-w-2xl flex-col gap-6 text-[14.5px] leading-relaxed text-ink/75">
+              <div><p class="mb-1.5 font-mono text-[9.5px] tracking-[.16em] text-accent">PROBLEM</p><p>{{ p.problem }}</p></div>
+              <div><p class="mb-1.5 font-mono text-[9.5px] tracking-[.16em] text-accent">WHAT I BUILT</p><p>{{ p.built }}</p></div>
+              <div><p class="mb-1.5 font-mono text-[9.5px] tracking-[.16em] text-accent">OUTCOME</p><p>{{ p.outcome }}</p></div>
+            </div>
+            <aside class="md:border-l md:border-ink/10 md:pl-8">
+              <p class="font-mono text-[9.5px] tracking-[.16em] text-ink/45">STACK</p>
+              <ul class="mt-1">
+                <sc-for list="{{ p.stack }}" as="s" hint-placeholder-count="4">
+                  <li class="border-b border-ink/10 py-2 text-[13px] text-ink/70">{{ s }}</li>
+                </sc-for>
+              </ul>
+              <sc-if value="{{ p.isPersonal }}" hint-placeholder-val="{{ false }}">
+                <div class="mt-5 flex flex-col gap-2">
+                  <a href="{{ p.live }}" class="bg-accent px-4 py-2.5 text-center font-mono text-[10px] tracking-[.1em] text-acink transition-transform hover:-translate-y-0.5 hover:text-acink">LIVE DEMO ↗</a>
+                  <a href="{{ p.git }}" target="_blank" rel="noopener" class="border border-ink/20 px-4 py-2.5 text-center font-mono text-[10px] tracking-[.1em] transition-colors hover:border-accent hover:text-accent">GITHUB ↗</a>
+                </div>
+              </sc-if>
+              <sc-if value="{{ p.isClient }}" hint-placeholder-val="{{ false }}">
+                <p class="mt-5 border border-dashed border-ink/25 p-3.5 font-mono text-[9.5px] leading-relaxed tracking-[.08em] text-ink/55">CLIENT NAME &amp; URL WITHHELD BY AGREEMENT — REFERENCES AVAILABLE ON REQUEST</p>
+              </sc-if>
+            </aside>
+          </div>
+          <sc-if value="{{ p.hasDiagram }}" hint-placeholder-val="{{ false }}">
+            <div class="mt-10">
+              <p class="mb-2 font-mono text-[9.5px] tracking-[.16em] text-ink/45">SYSTEM DIAGRAM</p>
+              <div class="h-72 border border-dashed border-ink/25"><image-slot id="{{ p.diagId }}" shape="rect" placeholder="system diagram — SVG will drop in here"></image-slot></div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+    </sc-for>
+  </div>
+
+  <a href="Sonia Portfolio.dc.html" class="group mt-14 flex items-baseline justify-between gap-6 border-y border-ink/15 py-6 hover:text-ink">
+    <span class="font-sans text-xl font-bold tracking-[-.02em] transition-colors group-hover:text-accent md:text-2xl">← Back to the <em class="font-serif font-normal text-accent">front page</em></span>
+    <span class="font-mono text-[10px] tracking-[.1em] text-ink/45">OR SAY HELLO ↓</span>
+  </a>
+  <a href="mailto:hello@soniatenajerah.dev" class="mt-6 inline-block border-b-2 border-accent pb-1 font-serif text-xl italic hover:text-accent md:text-2xl">hello@soniatenajerah.dev</a>
+</section>
+</main>
+
+<footer class="relative z-10 border-t border-ink/10">
+  <div class="mx-auto flex max-w-6xl flex-col justify-between gap-2 px-5 py-6 font-mono text-[10px] tracking-[.08em] text-ink/45 md:flex-row md:px-8">
+    <p>© 2026 SONIA TENAJERAH</p>
+    <p>18 PROJECTS · 3 YEARS · COUNTING</p>
+  </div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Vermilion&quot;,&quot;options&quot;:[&quot;Vermilion&quot;,&quot;Cobalt&quot;,&quot;Forest&quot;,&quot;Plum&quot;,&quot;Acid Lime&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;}}">
+class Component extends DCLogic {
+  state = { cat: 'all', open: null, fade: false };
+
+  componentDidMount() {
+    this.applyAccent();
+    this.revealed = new WeakSet();
+    this.io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { this.revealed.add(e.target); e.target.classList.add('in'); this.io.unobserve(e.target); }
+    }), { threshold: 0.08 });
+    this.observeAll();
+  }
+  componentDidUpdate() { this.applyAccent(); this.observeAll(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); }
+  observeAll() {
+    const vh = window.innerHeight;
+    document.querySelectorAll('.rv').forEach(el => {
+      if (this.revealed.has(el)) { el.classList.add('in'); return; }
+      const r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) { this.revealed.add(el); el.classList.add('in'); }
+      else this.io.observe(el);
+    });
+  }
+  applyAccent() {
+    const m = { 'Vermilion': '232 68 10', 'Cobalt': '37 71 224', 'Forest': '20 122 62', 'Plum': '147 38 143', 'Acid Lime': '184 212 14' };
+    const a = this.props.accent ?? 'Vermilion';
+    document.documentElement.style.setProperty('--ac', m[a] || m['Vermilion']);
+    document.documentElement.style.setProperty('--acx', a === 'Acid Lime' ? '#141311' : '#ffffff');
+  }
+
+  data() {
+    const gh = 'https://github.com/Soh-nia';
+    return [
+      { id: 'sift', t: 'p', cat: 'ai', title: 'Sift — chat with your documents', blurb: 'RAG done properly: answers with citations that point at the right paragraph.', stack: ['Next.js', 'LangChain.js', 'Claude API', 'pgvector'], live: '#', git: gh, diagram: true,
+        problem: 'Reading 80-page PDFs to answer one question. Existing doc-chat tools returned confident answers with citations nobody could verify.',
+        built: 'Upload → chunk → embed → retrieve, with a second cheap-model pass that pinpoints the exact supporting sentence and highlights it on the rendered page. Low-confidence retrievals say so in the UI.',
+        outcome: 'Citation opens up 4× versus v1; the build became my most-read blog post ("Retrieval is a UX problem").' },
+      { id: 'fintech', t: 'c', cat: 'ai', title: 'Reporting dashboard that answers in plain English', sector: 'FINTECH · CONTRACT', stack: ['Next.js', 'TypeScript', 'OpenAI', 'Postgres'], fill: 'accent', diagram: true,
+        problem: 'Analysts at a Series-A fintech lived in CSV exports, losing hours each week assembling the same reports by hand.',
+        built: 'A natural-language query layer over the reporting database — ask in plain English, get charts. Function calling with strict guardrails: the model composes from a whitelist of parameterized queries, never raw SQL.',
+        outcome: 'Weekly reporting went from half a day to minutes; the guardrail pattern was adopted for two further internal tools.' },
+      { id: 'prompta', t: 'p', cat: 'ai', title: 'Prompta — prompt playground', blurb: 'Run one prompt against Claude and GPT side by side and diff the answers.', stack: ['React', 'Anthropic API', 'OpenAI API', 'Streaming'], live: '#', git: gh,
+        problem: 'Comparing prompts across providers meant four browser tabs and a spreadsheet.',
+        built: 'A split-pane playground that streams both models simultaneously, diffs the outputs, and versions every prompt so you can trace what changed a result.',
+        outcome: 'My own daily driver for client prompt work — and the demo I open in interviews.' },
+      { id: 'fleet', t: 'c', cat: 'web', title: 'Fleet portal for a logistics operator', sector: 'TRAVEL & LOGISTICS · CONTRACT', stack: ['React', 'Node.js', 'Mapbox', 'Postgres'], fill: 'ink',
+        problem: 'Dispatch coordinated a 40-vehicle fleet over WhatsApp and a shared spreadsheet that broke weekly.',
+        built: 'A live operations portal: vehicle positions on a map, trip assignment, driver check-ins from mobile, and automated end-of-day reconciliation.',
+        outcome: 'Dispatch calls dropped sharply in the first month; the spreadsheet was retired.' },
+      { id: 'loop', t: 'p', cat: 'web', title: 'Loop — habit tracker with an honest recap', blurb: 'Track habits all week; an AI recap tells you what actually happened, kindly.', stack: ['React', 'Supabase', 'Claude API'], live: '#', git: gh,
+        problem: 'Habit apps guilt-trip with streaks. I wanted a weekly review that reads like a thoughtful friend, not a scoreboard.',
+        built: 'Simple logging UI plus a Sunday recap generated from the week\u2019s data — patterns, one suggestion, no shame. Prompt tuned against months of my own logs.',
+        outcome: 'Still running my own life on it; the recap prompt design carried straight into client summarization work.' },
+      { id: 'intake', t: 'c', cat: 'web', title: 'Patient intake, minus the clipboard', sector: 'HEALTHCARE · AGENCY', stack: ['Next.js', 'TypeScript', 'Supabase', 'Role-based auth'], fill: 'paper',
+        problem: 'A clinic network ran intake on paper forms that were re-typed into the records system — twice, with errors.',
+        built: 'A tablet-first intake flow with conditional questions, offline tolerance, and role-based dashboards for front desk vs clinicians. Accessibility-audited throughout.',
+        outcome: 'Re-typing eliminated; average intake time roughly halved across pilot locations.' },
+      { id: 'kaya', t: 'p', cat: 'ai', title: 'Kaya — market-run planner', blurb: 'Turns "jollof for eight on Saturday" into a priced list for Wuse Market.', stack: ['Next.js', 'Function calling', 'Supabase'], live: '#', git: gh,
+        problem: 'Meal-planning apps assume a supermarket with fixed prices. Market runs in Abuja don\u2019t work like that.',
+        built: 'A chat assistant with function calling over a community-priced ingredient database — it plans quantities, batches by stall, and haggles a realistic budget range.',
+        outcome: 'The project that taught me function-calling guardrails — and my most-forked repo.' },
+      { id: 'listings', t: 'c', cat: 'site', title: 'Property marketplace with instant search', sector: 'REAL ESTATE · CONTRACT', stack: ['Next.js', 'Sanity', 'Algolia'], fill: 'ink',
+        problem: 'An agency\u2019s listings site took eight seconds to filter and looked like it did.',
+        built: 'A rebuilt marketplace on Next.js with instant faceted search, editorial listing pages managed in Sanity, and a map-first browse mode.',
+        outcome: 'Search-to-enquiry conversion improved noticeably; editors publish listings without developer help.' },
+      { id: 'stashy', t: 'p', cat: 'web', title: 'Stashy — bookmarks that find themselves', blurb: 'Save anything; find it later by describing it. Semantic search over your stash.', stack: ['Next.js', 'pgvector', 'OpenAI API'], live: '#', git: gh,
+        problem: 'A thousand bookmarks, zero recall. Folder taxonomies never survive contact with real saving behavior.',
+        built: 'A capture-anything stash with embeddings on save and natural-language search — "that pricing-page teardown from last year" just works.',
+        outcome: 'My reference implementation for embedding search; the write-up drives steady GitHub traffic.' },
+      { id: 'support', t: 'c', cat: 'ai', title: 'Support assistant that clears the inbox', sector: 'RETAIL · FREELANCE', stack: ['Next.js', 'LangChain.js', 'Pinecone', 'Node.js'], fill: 'accent',
+        problem: 'A retail brand\u2019s support inbox grew faster than the two humans answering it.',
+        built: 'A RAG assistant grounded in the product catalog and order API. It resolves the repetitive 60% and hands the rest to humans with full conversation context attached.',
+        outcome: 'First-response time dropped from hours to seconds on covered topics; the humans now handle only the interesting tickets.' },
+      { id: 'brief', t: 'p', cat: 'ai', title: 'Brief — meeting notes that write themselves', blurb: 'Record, transcribe, and get decisions + action items — not a wall of text.', stack: ['Next.js', 'Deepgram', 'Anthropic API'], live: '#', git: gh,
+        problem: 'Meeting transcripts are where information goes to die.',
+        built: 'Audio in, structured brief out: decisions, owners, deadlines, open questions — with timestamps linking every claim back to the recording.',
+        outcome: 'Adopted by my own client standups; the structured-output prompting pattern reused across three client builds.' },
+      { id: 'editorial', t: 'c', cat: 'site', title: 'Editorial site with an AI-assisted CMS', sector: 'MEDIA · AGENCY', stack: ['WordPress', 'PHP', 'OpenAI', 'ACF'], fill: 'paper',
+        problem: 'Editors at a media house spent more time formatting and writing metadata than writing stories.',
+        built: 'A custom WordPress theme with an AI sidecar: draft summaries, alt text, and SEO descriptions generated in the editor — editors always keep the final word.',
+        outcome: 'Publishing time per article dropped by a third; alt-text coverage went from patchy to complete.' },
+      { id: 'suya', t: 'p', cat: 'site', title: 'Suya Club — storefront demo', blurb: 'A small e-commerce build done properly: cart, checkout, and no jank.', stack: ['Next.js', 'Stripe', 'Tailwind CSS'], live: '#', git: gh,
+        problem: 'Most storefront demos skip the hard parts — cart edge cases, checkout states, empty states.',
+        built: 'A complete small-catalog storefront: optimistic cart, Stripe checkout, order emails, and an admin view. Every loading and error state designed, not defaulted.',
+        outcome: 'My template for client e-commerce estimates — it keeps scope conversations honest.' },
+      { id: 'lms', t: 'c', cat: 'web', title: 'Course dashboard for a tutoring startup', sector: 'EDTECH · FREELANCE', stack: ['React', 'Node.js', 'Postgres'], fill: 'accent',
+        problem: 'Tutors tracked student progress in six different Google Sheets; parents got updates by screenshot.',
+        built: 'A shared dashboard: lesson plans, attendance, per-student progress, and a read-only parent view with weekly digest emails.',
+        outcome: 'Parent update calls fell sharply; the startup used the dashboard in its next funding deck.' },
+      { id: 'folio', t: 'p', cat: 'site', title: 'This site — the portfolio itself', blurb: 'Swiss grid, masked type reveals, and a command palette. The site is the sample.', stack: ['Next.js', 'Tailwind CSS', 'Vercel'], live: '#', git: gh,
+        problem: 'A portfolio that claims design sense has to prove it in the first viewport.',
+        built: 'Everything you\u2019re looking at: the column-rule grid, editorial type system, inline case studies, \u2318K search, and the live Abuja clock.',
+        outcome: 'You\u2019re reading the outcome.' },
+      { id: 'resto', t: 'c', cat: 'site', title: 'Ordering site for a restaurant group', sector: 'HOSPITALITY · FREELANCE', stack: ['WordPress', 'WooCommerce', 'Paystack'], fill: 'ink',
+        problem: 'Three locations, three phone numbers, and an Instagram DM ordering "system".',
+        built: 'One WooCommerce build with per-location menus, delivery-zone logic, Paystack payments, and a kitchen-facing order screen.',
+        outcome: 'Online orders became the largest channel within two months of launch.' },
+      { id: 'ngo', t: 'c', cat: 'site', title: 'Donations platform for a nonprofit', sector: 'NONPROFIT · AGENCY', stack: ['Next.js', 'Stripe', 'Sanity'], fill: 'paper',
+        problem: 'An NGO\u2019s donation flow lost people at a clunky third-party redirect — especially on mobile.',
+        built: 'An on-site giving flow: one-off and recurring donations, local payment options, campaign pages editable in Sanity, and a transparent impact tracker.',
+        outcome: 'Mobile donation completion roughly doubled; recurring gifts became a meaningful share of income.' },
+      { id: 'knowledge', t: 'c', cat: 'ai', title: 'Internal knowledge assistant', sector: 'PROFESSIONAL SERVICES · CONTRACT', stack: ['Next.js', 'RAG pipeline', 'Azure OpenAI'], fill: 'accent',
+        problem: 'A consultancy\u2019s expertise lived in ten years of decks and docs nobody could search.',
+        built: 'A permission-aware RAG assistant over the document archive — answers cite the source deck and slide, and respect per-team access rules.',
+        outcome: 'New-joiner ramp-up questions largely self-serve now; partners use it to locate precedent work in seconds.' }
+    ];
+  }
+
+  renderVals() {
+    const cats = [
+      { id: 'all', label: 'ALL' },
+      { id: 'ai', label: 'AI & SAAS' },
+      { id: 'web', label: 'WEB APPLICATIONS' },
+      { id: 'site', label: 'WEBSITES & E-COMMERCE' }
+    ];
+    const catLabels = { ai: 'AI & SAAS', web: 'WEB APPLICATIONS', site: 'WEBSITES & E-COMMERCE' };
+    const fills = {
+      accent: { card: 'bg-accent text-acink', num: 'opacity-[.16]', meta: 'opacity-70', tag: 'opacity-65', foot: 'border-current/25' },
+      ink: { card: 'bg-ink text-paper', num: 'text-paper/10', meta: 'text-paper/55', tag: 'text-paper/50', foot: 'border-paper/20' },
+      paper: { card: 'border border-ink/15 bg-white text-ink hover:border-accent', num: 'text-accent/15', meta: 'text-ink/50', tag: 'text-ink/45', foot: 'border-ink/10' }
+    };
+    const tabs = cats.map(c => ({
+      label: c.label, sel: this.state.cat === c.id,
+      cls: this.state.cat === c.id ? 'bg-accent text-acink' : 'border border-ink/15 text-ink/55 hover:border-accent hover:text-accent',
+      go: () => {
+        if (this.state.cat === c.id) return;
+        this.setState({ fade: true });
+        setTimeout(() => this.setState({ cat: c.id, open: null, fade: false }), 200);
+      }
+    }));
+    let clientNum = 0;
+    const numbered = this.data().map(p => p.t === 'c' ? { ...p, num: String(++clientNum).padStart(2, '0') } : p);
+    const items = numbered
+      .filter(p => this.state.cat === 'all' || p.cat === this.state.cat)
+      .map(p => {
+        const open = this.state.open === p.id;
+        const f = fills[p.fill] || fills.paper;
+        return {
+          ...p,
+          isPersonal: p.t === 'p', isClient: p.t === 'c', open,
+          catLabel: 'PERSONAL PROJECT · ' + catLabels[p.cat],
+          caseLabel: (p.t === 'c' ? p.sector : 'PERSONAL PROJECT') + ' — CASE STUDY',
+          stackTags: p.stack.map(s => s.toUpperCase()).join(' · '),
+          cardCls: f.card, numCls: f.num, metaCls: f.meta, tagCls: f.tag, footCls: f.foot,
+          slotId: 'shot-' + p.id, diagId: 'diag-' + p.id,
+          shotLabel: p.title.split(' — ')[0] + ' — screenshot',
+          hasDiagram: !!p.diagram && open,
+          expandLabel: open ? 'CLOSE −' : 'CASE STUDY +',
+          toggle: () => this.setState(s => ({ open: s.open === p.id ? null : p.id })),
+          close: e => { e.stopPropagation(); this.setState({ open: null }); },
+          stop: e => e.stopPropagation(),
+          onKey: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.setState(s => ({ open: s.open === p.id ? null : p.id })); } }
+        };
+      });
+    return { tabs, items, gridCls: this.state.fade ? 'opacity-0 translate-y-2' : 'opacity-100' };
+  }
+}
+</script>
+</body>
+</html>

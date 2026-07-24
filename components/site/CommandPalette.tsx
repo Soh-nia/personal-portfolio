@@ -68,7 +68,7 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-ink/10 px-4">
-          <span className="font-mono text-[10px] tracking-[.14em] text-accent">FIND</span>
+          <span className="font-mono text-[11px] tracking-[.14em] text-accent">FIND</span>
           <input
             className="w-full bg-transparent py-4 font-sans text-sm outline-none placeholder:text-ink/30"
             placeholder="Sections, projects, skills, posts…"
@@ -77,9 +77,9 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
             autoFocus
             aria-label="Search query"
           />
-          <span className="whitespace-nowrap border border-ink/15 px-1.5 py-0.5 font-mono text-[9px] text-ink/40">
+          {/* <span className="whitespace-nowrap border border-ink/15 px-1.5 py-0.5 font-mono text-[9px] text-ink/40">
             ESC
-          </span>
+          </span> */}
         </div>
         <div className="max-h-80 overflow-auto py-2">
           {results.map((r) => (
@@ -93,7 +93,7 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
             </button>
           ))}
           {results.length === 0 && (
-            <p className="px-4 py-6 font-mono text-[11px] text-ink/40">
+            <p className="px-4 py-6 font-mono text-[11px] text-ink/45">
               nothing found — try &ldquo;rag&rdquo;, &ldquo;skills&rdquo;, &ldquo;wordpress&rdquo;…
             </p>
           )}

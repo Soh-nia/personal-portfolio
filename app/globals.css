@@ -13,7 +13,7 @@ html {
 
 body {
   margin: 0;
-  background: #fbfaf7;
+  background: #ffffff;
   color: #141311;
 }
 
@@ -30,7 +30,11 @@ a:hover {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: linear-gradient(90deg, rgba(20, 19, 17, 0.055) 1px, transparent 1px);
+  background-image: linear-gradient(
+    90deg,
+    rgba(20, 19, 17, 0.055) 1px,
+    transparent 1px
+  );
   background-size: 14.285% 100%;
 }
 
@@ -68,6 +72,21 @@ a:hover {
   animation: drift 7s ease-in-out infinite;
 }
 
+/* inline-expanding case-study panel entrance */
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.panel-in {
+  animation: panelIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* scroll reveal */
 .rv {
   opacity: 0;
@@ -91,7 +110,8 @@ a:hover {
     animation: none;
     transform: none;
   }
-  .dot-drift {
+  .dot-drift,
+  .panel-in {
     animation: none;
   }
   html {
