@@ -98,7 +98,7 @@ export default function About() {
                 <dd className="text-right text-ink/80">A prompt-testing playground</dd>
               </div>
               <div className="flex items-baseline justify-between gap-6">
-                <dt className="font-mono text-[11.5px] tracking-[.06em] text-ink/50">CURRENTLY LISTENING TO</dt>
+                <dt className="font-mono text-[11.5px] tracking-[.06em] text-ink/50">GO TO SONG</dt>
                 <dd className="text-right text-ink/80">Everywhere - Fleetwood Mac</dd>
               </div>
               <div className="flex items-baseline justify-between gap-6">

@@ -207,7 +207,7 @@ export const projects: Project[] = [
     title: "Learning Management System",
     blurb: "Courses, lessons, and progress tracking, built end to end.",
     stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "Shadcn/ui"],
-    live: "#",
+    live: "https://quest-core-learnhub.vercel.app/",
     image: "/lms.png",
     github: gh,
     problem:
